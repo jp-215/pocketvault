@@ -1,0 +1,20 @@
+# vault data — never commit photos / index / thumbnails
+vault/
+.pocketvault/
+*.db
+*.db-journal
+photos/
+thumbs/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# secrets / env
+.env
+*.env
+
+# os
+.DS_Store

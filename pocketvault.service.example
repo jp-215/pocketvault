@@ -1,0 +1,19 @@
+# systemd --user unit. Copy to ~/.config/systemd/user/pocketvault.service and edit
+# the IP/paths. Enable lingering first so it survives logout/reboot:
+#   loginctl enable-linger $USER
+[Unit]
+Description=PocketVault - private photo vault with local AI search
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/pocketvault
+Environment=OLLAMA_URL=http://127.0.0.1:11434
+Environment=PV_VAULT=%h/.pocketvault
+ExecStart=/usr/bin/python3 %h/pocketvault/pocketvault.py --host 127.0.0.1 --port 8091
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
